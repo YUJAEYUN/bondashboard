@@ -20,8 +20,18 @@ load_dotenv()
 RISK_THRESHOLD_PERCENTILE = 80  # 상위 20% = 위험 신호
 
 
+def _config(key: str) -> str:
+    """로컬(.env)에서는 os.environ, Streamlit Cloud에서는 st.secrets에서 값을 읽는다."""
+    value = os.environ.get(key)
+    if value:
+        return value
+    import streamlit as st
+
+    return st.secrets[key]
+
+
 def get_client() -> Client:
-    return create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
+    return create_client(_config("SUPABASE_URL"), _config("SUPABASE_SERVICE_KEY"))
 
 
 @dataclass
