@@ -1,0 +1,7 @@
+requests
+pandas
+numpy
+supabase
+python-dotenv
+streamlit
+plotly

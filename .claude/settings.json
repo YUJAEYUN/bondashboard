@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//usr/local/**)",
+      "Bash(brew list *)",
+      "Bash(find / -maxdepth 6 -iname \"*.mcp.json\")",
+      "Read(//Users/user/**)",
+      "Read(//Users/user/.claude/**)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(list\\(d.keys\\(\\)\\)\\)\")",
+      "Bash(python3 -c ' *)",
+      "Bash(supabase --version)",
+      "Bash(supabase projects *)",
+      "Bash(nslookup db.xzbozgdmatzotiuyihgo.supabase.co)",
+      "Bash(scutil --dns)",
+      "Bash(ping6 -c1 -t2 db.xzbozgdmatzotiuyihgo.supabase.co)"
+    ]
+  }
+}
